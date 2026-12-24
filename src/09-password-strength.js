@@ -26,5 +26,20 @@
  * @returns {string} "weak", "medium", "strong", or "very strong"
  */
 export function checkPasswordStrength(password) {
-  // Your code here
+  if(typeof password !== "string" || password.length == 0) return "weak"
+  let criteria = 0;
+  if(password.length >=8) criteria++;
+  if(/[A-Z]/.test(password)) criteria += 1
+  if(/[a-z]/.test(password)) criteria +=1
+  if(/\d/.test(password)) criteria +=1
+  if(/[!@#$%^&*()_+\-=[\]{}|;:,.<>?]/.test(password)) criteria +=1
+
+
+  let strength = ""
+  if(criteria <= 1) strength = "weak"
+  else if(criteria <= 3 && criteria > 1) strength = "medium"
+  else if(criteria == 4) strength = "strong"
+  else strength = "very strong"
+  
+  return strength
 }

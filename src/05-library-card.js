@@ -33,5 +33,33 @@
  * @returns {{ allowed: boolean, message: string }}
  */
 export function canBorrowBook(memberAge, hasValidCard, overdueBooks) {
-  // Your code here
+  const ableToBorrow = {
+    allowed : true,
+    message : ''
+  };
+
+  if (
+    typeof memberAge !== "number" ||
+    typeof hasValidCard !== "boolean" ||
+    typeof memberAge !== "number"
+  )
+    return -1;
+  if(memberAge < 6){
+    ableToBorrow.allowed = false;
+    ableToBorrow.message = "Too young - must be at least 6 years old";
+    
+  } else if(!hasValidCard){
+    ableToBorrow.allowed = false;
+    ableToBorrow.message = "Invalid library card - please renew at the front desk";
+    
+  } else if(overdueBooks){
+    ableToBorrow.allowed = false;
+    ableToBorrow.message = `Please return your ${overdueBooks} overdue book(s) first`;
+    
+  }
+  else {
+    ableToBorrow.message = "You may borrow up to 3 books";
+  }  
+  
+  return ableToBorrow
 }

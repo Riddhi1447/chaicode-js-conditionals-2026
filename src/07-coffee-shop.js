@@ -31,5 +31,76 @@
  * @returns {number} Total price or -1 for invalid input
  */
 export function calculateCoffeePrice(size, type, extras = {}) {
-  // Your code here
+  let totalPrice = 0.0;
+  switch (size) {
+    case "small":
+      switch (type) {
+        case "latte":
+          totalPrice = 3.0 + 1.0;
+          break;
+        case "cappuccino":
+          totalPrice = 3.0 + 1.5;
+          break;
+        case "mocha":
+          totalPrice = 3.0 + 2;
+          break;
+        case "regular":
+          totalPrice = 3.0;
+          break;
+
+        default:
+          totalPrice = -1;
+          break;
+      }
+      break;
+
+    case "medium":
+      switch (type) {
+        case "latte":
+          totalPrice = 4.0 + 1.0;
+          break;
+        case "cappuccino":
+          totalPrice = 4.0 + 1.5;
+          break;
+        case "mocha":
+          totalPrice = 4.0 + 2;
+          break;
+
+        case "regular":
+          totalPrice = 4.0;
+          break;
+          default:
+            totalPrice = -1;
+            break;
+          }
+          break;
+          case "large":
+            switch (type) {
+              case "latte":
+                totalPrice = 5.0 + 1.0;
+                break;
+                case "cappuccino":
+                  totalPrice = 5.0 + 1.5;
+                  break;
+                  case "mocha":
+                    totalPrice = 5.0 + 2;
+                    break;
+                    case "regular":
+                      totalPrice = 5.0;
+                      break;
+                    
+        default:
+          totalPrice = -1;
+          break;
+      }
+      break;
+
+    default:
+      return -1;
+      break;
+  }
+  if (extras.extraShot) totalPrice += 0.75;
+  if (extras.whippedCream) totalPrice += 0.5;
+
+  return Number(totalPrice.toFixed(2));
 }

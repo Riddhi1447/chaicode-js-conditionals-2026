@@ -26,5 +26,13 @@
  * @returns {number} Total tax amount owed
  */
 export function calculateTax(income) {
-  // Your code here
+  if(income <= 0) return 0;
+
+  let taxAmount = 0;
+  if(income <= 10000) taxAmount
+  else if(income > 10000 && income <= 30000) taxAmount = (income - 10000) * 10 / 100
+  else if(income > 30000 && income <= 70000) taxAmount = (income - 30000) * 20 / 100 + 2000
+  else taxAmount = ((income - 70000) * 30) / 100 + 2000 + 8000;
+  
+  return taxAmount;
 }

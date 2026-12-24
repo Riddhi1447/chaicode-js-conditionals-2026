@@ -25,5 +25,16 @@
  * @returns {string} The letter grade or "INVALID"
  */
 export function calculateGrade(score, hasExtraCredit) {
-  // Your code here
+  let letter = "";
+  if (score < 0 || score > 100) return "INVALID";
+  score = hasExtraCredit ? score + 5 : score;
+  
+  if (score > 100) score = 100;
+  if (score >= 90 && score < 101) letter = "A";
+  else if (score >= 80 && score < 90) letter = "B";
+  else if (score >= 70 && score < 80) letter = "C";
+  else if (score >= 60 && score < 70) letter = "D";
+  else letter = "F";
+
+  return letter;
 }

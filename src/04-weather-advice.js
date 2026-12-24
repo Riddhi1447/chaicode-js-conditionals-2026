@@ -21,5 +21,27 @@
  * @returns {string} The weather advisory message
  */
 export function getWeatherAdvice(temperature, isRaining) {
-  // Your code here
+  if(typeof temperature !=="number" || typeof isRaining !== "boolean") return "INVALID MSG"
+  let msg = ""
+
+  if (temperature >= 35) msg = "Too hot for hiking - stay indoors and hydrate";
+  else msg = "Too cold - stay warm indoors";
+  
+  if(isRaining){
+    if(temperature >= 25 && temperature < 35) msg = "Warm but rainy - consider indoor activities";
+    else if(temperature >= 15 && temperature < 25) msg = "Cool and rainy - bring waterproof gear if hiking";
+    else if(temperature >= 5 && temperature < 15) msg = "Cold and wet - best to stay indoors";
+    
+    
+  }
+  else{
+    if (temperature >= 25 && temperature < 35)
+      msg = "Great weather for hiking - don't forget sunscreen";
+    else if (temperature >= 15 && temperature < 25)
+      msg = "Perfect hiking weather - enjoy the trails";
+    else if (temperature >= 5 && temperature < 15)
+      msg = "Chilly - wear layers for your hike";
+  }
+
+  return msg
 }
