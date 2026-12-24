@@ -23,5 +23,13 @@
  * @returns {number} The ticket price, or -1 for invalid input
  */
 export function getTicketPrice(age, isWeekend) {
-  // Your code here
+  if(!Number.isInteger(age) || typeof age !== "number" || typeof isWeekend !== "boolean" || age < 0 || Number.isNaN(age)) return -1;
+
+  let ticketPrice = 0;
+  if(age >= 0 && age < 13) ticketPrice = 8;
+  else if(age >=13 && age <18 ) ticketPrice = 12;
+  else if(age >=18 && age <60 ) ticketPrice = 15;
+  else ticketPrice = 10;
+
+  return isWeekend ? ticketPrice + 3: ticketPrice;
 }
